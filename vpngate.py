@@ -663,9 +663,9 @@ class Node:
     country_code: str
     ping: int | None = None
     score: int | None = None
-    config_b64: str = ""        # ← 新增：原始 .ovpn 的 base64
+    config_b64: str = ""
 
-        def to_dict(self) -> dict[str, Any]:
+    def to_dict(self) -> dict[str, Any]:
         return {
             "host": self.host,
             "port": self.port,
@@ -674,7 +674,7 @@ class Node:
             "country_code": self.country_code,
             "ping": self.ping,
             "score": self.score,
-            "ovpn": self.config_b64 or None,   # ← 新增
+            "ovpn": self.config_b64 or None,
         }
 
 
